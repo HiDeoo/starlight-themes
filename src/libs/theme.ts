@@ -23,6 +23,7 @@ export const ThemesIds = [
   'exquisitus',
   'dracula',
   'largeprint',
+  'fluent',
 ] as const
 
 export const Themes: Record<ThemeId, Theme> = {
@@ -162,6 +163,12 @@ export const Themes: Record<ThemeId, Theme> = {
     link: 'https://starlight-theme-large-print.chenlong365.workers.dev/',
     loader: async () => (await import('starlight-theme-large-print')).default,
     name: 'Large Print',
+  },
+  fluent: {
+    link: 'https://stefanomerotta.github.io/starlight-theme-fluent/',
+    loader: async () => (await import('starlight-theme-fluent')).default,
+    name: 'Fluent',
+    docName: 'Starlight Fluent',
   },
 }
 

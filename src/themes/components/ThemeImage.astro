@@ -11,7 +11,7 @@ interface Props {
   variant: ThemeVariant
 }
 
-const { class: cssClass, id, variant } = Astro.props
+const { class: cssClass, id, variant, ...rest } = Astro.props
 
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/themes/*.png')
 
@@ -27,4 +27,4 @@ if (!image) {
 const src = (await image()).default
 ---
 
-<Image alt="" class:list={[cssClass, variant]} {src} width="960" />
+<Image {...rest} alt="" class:list={[cssClass, variant]} {src} width="960" />
